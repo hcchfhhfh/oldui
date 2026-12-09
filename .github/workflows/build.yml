@@ -9,7 +9,12 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - run: rm -f local.properties && chmod +x gradlew && ./gradlew assembleDebug
+      - run: |
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          mkdir -p app/src/main/res/xml
+          echo '<?xml version="1.0" encoding="utf-8"?><paths/>' > app/src/main/res/xml/bootstartfix_config.xml
+          chmod +x gradlew
+          ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: oldui-apk
